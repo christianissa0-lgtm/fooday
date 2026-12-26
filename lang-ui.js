@@ -76,6 +76,22 @@ Brystpres i maskine: {}|Chest press machine: {}|Brustpresse: {}
 Brystsmerter, svimmelhed eller åndenød i hvile|Chest pain, dizziness or breathlessness at rest|Brustschmerzen, Schwindel oder Atemnot in Ruhe
 Brød|Bread|Brot
 Butik til {}|Shop for {}|Geschäft für {}
+{} er sat på {}|{} is on the plan for {}|{} steht auf dem Plan für {}
+Vælg en anden ret|Choose another dish|Anderes Gericht wählen
+Se alle {} retter|See all {} dishes|Alle {} Gerichte ansehen
+{} retter|{} dishes|{} Gerichte
+1 ret|1 dish|1 Gericht
+Ingen retter passer. Prøv et andet ord.|No dishes match. Try another word.|Kein Gericht passt. Probiert ein anderes Wort.
+Søg, fx laks eller pasta|Search, e.g. salmon or pasta|Suchen, z. B. Lachs oder Pasta
+Søg efter en ret|Search for a dish|Ein Gericht suchen
+Fisk|Fish|Fisch
+Kylling og kalkun|Chicken and turkey|Hähnchen und Pute
+Oksekød og lam|Beef and lamb|Rind und Lamm
+Uden kød og fisk|No meat or fish|Ohne Fleisch und Fisch
+Højst 25 minutter|Max 25 minutes|Höchstens 25 Minuten
+Læg den i planen|Add it to the plan|In den Plan aufnehmen
+Læg i planen|Add to plan|In den Plan
+Vælg dag|Choose a day|Tag wählen
 Byt til en anden ret|Swap for another dish|Gegen ein anderes Gericht tauschen
 Cykling|Cycling|Radfahren
 Cykling (minutter)|Cycling (minutes)|Radfahren (Minuten)
