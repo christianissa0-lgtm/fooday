@@ -1,0 +1,4 @@
+// Tegner ikonet: en tallerken, der står op som en sol
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:512,height:512}});
+const r=[-90,-54,-18,18,54,90].map(a=>`<rect x="243" y="78" width="26" height="54" rx="13" fill="#ffd23f" transform="rotate(${a} 256 330)"/>`).join('');
+await p.setContent(`<body style="margin:0"><svg viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="#7d1238"/><g transform="translate(256 256) scale(.74) translate(-256 -232)">${r}<path d="M96 330a160 160 0 0 1 320 0z" fill="#fff"/><path d="M146 330a110 110 0 0 1 220 0z" fill="#dcefbd"/><rect x="72" y="346" width="368" height="28" rx="14" fill="#ffd23f"/></g></svg>`);await p.screenshot({path:__dirname+'/../public/ikon.png'});await b.close()})();

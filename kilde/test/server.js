@@ -1,0 +1,8 @@
+// Lokal side + samme adresser som Supabase
+const http=require('http'),fs=require('fs'),path=require('path'),P=path.join(__dirname,'../public'),T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',webp:'image/webp',png:'image/png',webmanifest:'application/json'},csp=/Content-Security-Policy: (.*)/.exec(fs.readFileSync(P+'/_headers','utf8'))[1];
+http.createServer((q,s)=>{const m=/^\/(auth|rest)\/v1(\/.*)/.exec(q.url);if(m){const r=http.request({host:'127.0.0.1',port:m[1]=='auth'?9999:3999,path:m[2],method:q.method,headers:{...q.headers,host:'127.0.0.1'}},x=>{s.writeHead(x.statusCode,x.headers);x.pipe(s)});r.on('error',()=>{s.writeHead(502);s.end()});q.pipe(r);return}
+ let f=q.url.split('?')[0];if(f=='/')f='/index.html';if(f=='/konfig.js'){s.writeHead(200,{'content-type':T.js});return s.end("window.KONFIG={url:location.origin,key:'lokal',ansvarlig:'Test',kontakt:'test@example.com',mail:true}")}
+ fs.readFile(path.join(P,path.normalize(f)),(e,b)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain','content-security-policy':csp});s.end(b)})}).listen(8099,'127.0.0.1');
+
+// Modtager testmails og gemmer den seneste
+require('net').createServer(c=>{let d=false,b='';c.write('220 test\r\n');c.on('data',x=>{x=x.toString();if(d){b+=x;if(/\r\n\.\r\n$/.test(b)){fs.writeFileSync('/tmp/mpdb-mail',b);d=false;b='';c.write('250 ok\r\n')}return}for(const l of x.split('\r\n').filter(Boolean)){if(/^DATA/i.test(l)){d=true;c.write('354 go\r\n')}else if(/^QUIT/i.test(l))c.end('221 bye\r\n');else c.write('250 ok\r\n')}});c.on('error',()=>{})}).listen(2525,'127.0.0.1');
