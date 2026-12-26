@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da"><head><meta charset="utf-8">
+<html lang="en" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate">
 <title>Fooday</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex">
@@ -85,7 +85,7 @@ ol{margin:0;padding-left:26px;display:grid;gap:10px}ol li::marker{font-weight:70
 <header id="top"></header><main id="app"><section class="band field"><div class="in"><h1>Fooday</h1><p class="mut" id="wait">Henter jeres plan ...</p></div></section></main>
 <nav class="tabs" id="tabs" aria-label="Sider"></nav>
 <dialog id="dlg"></dialog><div id="toast" role="status"></div>
-<script src="konfig.js"></script><script src="konto.js"></script><script src="core.js"></script><script src="foto.js"></script><script src="flag.js"></script><script src="butik.js"></script><script src="body.js"></script><script src="lang-food.js"></script><script src="lang-ui.js"></script>
+<script src="konfig.js?v=87dd9070"></script><script src="konto.js?v=a803e549"></script><script src="core.js?v=b988c00b"></script><script src="foto.js?v=10e34a8b"></script><script src="flag.js?v=0e371ae8"></script><script src="butik.js?v=4c947bac"></script><script src="body.js?v=c174efcc"></script><script src="lang-food.js?v=bbfe47fa"></script><script src="lang-ui.js?v=2a5f847f"></script>
 <script>
 {
 const C=window.Core,{ING,REC,SL,PANTRY,ACT}=C,$=i=>document.getElementById(i);
@@ -102,7 +102,7 @@ function tr(t,sub){if(lang=='da'||!t)return t;const j=lang=='de'?1:0,m=/^(\s*)([
 function loc(el){if(lang=='da')return;const w=document.createTreeWalker(el,4);while(w.nextNode()){const n=w.currentNode;if(n.parentNode.lang)continue;const v=tr(n.nodeValue);if(v!=n.nodeValue)n.nodeValue=v}for(const e of el.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)))}
 const FLAG={da:'<path fill="#c8102e" d="M0 0h30v20H0z"/><path fill="#fff" d="M9 0h4v20H9zM0 8h30v4H0z"/>',de:'<path d="M0 0h30v6.7H0z"/><path fill="#d00" d="M0 6.7h30v6.6H0z"/><path fill="#ffce00" d="M0 13.3h30V20H0z"/>',en:'<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path fill="#fff" d="M11.7 0h6.6v20h-6.6zM0 6.7h30v6.6H0z"/><path fill="#c8102e" d="M13 0h4v20h-4zM0 8h30v4H0z"/>'},flag=k=>`<svg class="fl" viewBox="0 0 30 20" aria-hidden="true">${FLAG[k]}</svg>`;
 const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>';
-function topBar(){const n=LANGS.find(x=>x[0]==lang)[1];$('top').innerHTML=`<b>Fooday</b><a class="gear" href="#indstillinger" ${ui.tab=='indstillinger'?'aria-current="page"':''} aria-label="Indstillinger">${GEAR}<span>Indstillinger</span></a><div class="lgw"><button class="lgb" id="lgb" data-a="lgo" aria-haspopup="menu" aria-expanded="${!!ui.lgo}" aria-label="${tr('Sprog')}: ${n}">${flag(lang)}<span lang="${lang}">${n}</span><span aria-hidden="true">▾</span></button>${ui.lgo?`<div class="lgm" role="menu">${LANGS.map(([k,n])=>`<button role="menuitemradio" data-a="lang" data-v="${k}" aria-checked="${k==lang}">${flag(k)}<span lang="${k}">${n}</span></button>`).join('')}</div>`:''}</div>`;loc($('top'))}
+window.FLAG=FLAG;function topBar(){const n=LANGS.find(x=>x[0]==lang)[1];$('top').innerHTML=`<b>Fooday</b><a class="gear" href="#indstillinger" ${ui.tab=='indstillinger'?'aria-current="page"':''} aria-label="Indstillinger">${GEAR}<span>Indstillinger</span></a><div class="lgw"><button class="lgb" id="lgb" data-a="lgo" aria-haspopup="menu" aria-expanded="${!!ui.lgo}" aria-label="${tr('Sprog')}: ${n}">${flag(lang)}<span lang="${lang}">${n}</span><span aria-hidden="true">▾</span></button>${ui.lgo?`<div class="lgm" role="menu">${LANGS.map(([k,n])=>`<button role="menuitemradio" data-a="lang" data-v="${k}" aria-checked="${k==lang}">${flag(k)}<span lang="${k}">${n}</span></button>`).join('')}</div>`:''}</div>`;loc($('top'))}
 function applyLang(l){lang=DAY[l]?l:'da';DN=DAY[lang];MN=MON[lang];memo={};C.setLang(lang,LG);document.documentElement.lang=lang}
 const LOC={da:'da-DK',en:'en-GB',de:'de-DE'},lc=x=>lang=='de'?x:x.toLowerCase(),dot=()=>lang=='en'?' ':'. ';
 const d3=n=>cap(n).slice(0,lang=='de'?2:3);
@@ -475,7 +475,7 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='af'){
 window.addEventListener('hashchange',go);let rw=innerWidth;window.addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidth;chart()}});
 let td=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&td!=today()){if(ui.day==td)ui.day=today();td=today();if(ready){extend();render()}}});
 const snap=()=>window.claude?.hot?.snapshot?.(()=>({ui,draft}));
-const start=()=>{applyLang(ui.lang||D.state.settings?.lang);ready=true;upgrade();extend();fit();go()};
+const start=()=>{applyLang(ui.lang||(window.KONTO?KONTO.lang():D.state.settings?.lang));ready=true;upgrade();extend();fit();go()};
 const demo=()=>{mem=true;D.people={a:{id:'a',n:'Mig',ord:1},b:{id:'b',n:'Min kone',ord:2}};start()};
 // Besked på skærmen, når den anden har købt ind
 function news(a,b){const L=[];let who=null;for(const w in b)for(const i in b[w].by||{}){const x=b[w].by[i],y=a[w]?.by?.[i];if(x.p&&x.p!=whoAmI()&&ING[i]&&(!y||y.t<x.t)&&Date.now()-x.t<864e5){L.push(ING[i].n);who=x.p}}
@@ -488,7 +488,7 @@ async function boot(h){if(h&&h.ui){ui={...ui,...h.ui};draft=h.draft||{}}snap();i
  const got=new Set,cols=['people','state','days','year','weights','logs','shop','photos','tasks','packs'],from=C.plus(today(),-28);
  for(const c of cols){const qy=c=='days'?db.collection(c).where('date','>=',from).limit(1000):db.collection(c).limit(1000);
   qy.onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());if(c=='shop'&&ready)news(D.shop,o);if(c=='days'||c=='year'){D[c=='days'?'over':c]=o;merge()}else D[c]=o;ver++;if(!s.metadata.fromCache)got.add(c);
-   if(!ready&&got.size==cols.length){clearTimeout(slow);if(!ppl().length){put('people','a',{id:'a',n:'Mig',ord:1})}start()}else if(ready){clearTimeout(boot.t);boot.t=setTimeout(render,60)}},
+   if(!ready&&got.size==cols.length){clearTimeout(slow);if(!ppl().length){put('people','a',{id:'a',n:window.KONTO?{en:'Me',de:'Ich'}[KONTO.lang()]||'Mig':'Mig',ord:1})}start()}else if(ready){clearTimeout(boot.t);boot.t=setTimeout(render,60)}},
    ()=>{clearTimeout(slow);if($('wait'))$('wait').textContent='Madplanen kan ikke hentes. Luk siden, og åbn den igen.';else toast('Forbindelsen er tabt. Åbn siden igen.')})}}
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 }
