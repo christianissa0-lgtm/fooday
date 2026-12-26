@@ -1,7 +1,7 @@
 #!/bin/bash
 # Henter den nyeste app fra $1 og lægger login på. Alt andet i public/ (konto.js, konfig.js) bliver stående.
 set -e; cd "$(dirname "$0")"; A=${1:?mappe med appen}
-for f in core foto flag butik body body-data lang-food lang-ui; do cp "$A/$f.js" public/; done
+for f in trin core foto flag butik body body-data lang-food lang-ui; do cp "$A/$f.js" public/; done
 mkdir -p public/foto; cp "$A"/foto/*.webp public/foto/
 python3 - "$A" <<'P'
 import sys,re

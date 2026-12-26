@@ -90,6 +90,21 @@ Oksekød og lam|Beef and lamb|Rind und Lamm
 Uden kød og fisk|No meat or fish|Ohne Fleisch und Fisch
 Højst 25 minutter|Max 25 minutes|Höchstens 25 Minuten
 Læg den i planen|Add it to the plan|In den Plan aufnehmen
+Lav mad trin for trin|Cook step by step|Schritt für Schritt kochen
+Trin {} af {}|Step {} of {}|Schritt {} von {}
+Trin {}|Step {}|Schritt {}
+Find varerne frem|Get everything ready|Alles bereitstellen
+Start ur: 1 minut|Start timer: 1 minute|Timer starten: 1 Minute
+Start ur: {} minutter|Start timer: {} minutes|Timer starten: {} Minuten
+Tiden er gået: trin {}|Time is up: step {}|Die Zeit ist um: Schritt {}
+Varer til trinnet|Items for this step|Zutaten für diesen Schritt
+Mængden er til hele retten. Teksten siger, hvis I kun skal bruge en del af den nu.|The amount is for the whole dish. The text says if you only need part of it now.|Die Menge gilt für das ganze Gericht. Im Text steht, wenn ihr jetzt nur einen Teil davon braucht.
+Færdig|Done|Fertig
+Tilbage|Back|Zurück
+Stop|Stop|Stopp
+Næste trin|Next step|Nächster Schritt
+Begynd|Start|Loslegen
+Velbekomme!|Enjoy your meal!|Guten Appetit!
 Læg i planen|Add to plan|In den Plan
 Vælg dag|Choose a day|Tag wählen
 Byt til en anden ret|Swap for another dish|Gegen ein anderes Gericht tauschen
